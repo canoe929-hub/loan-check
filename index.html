@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>對保速查｜可貸成數試算</title>
+<style>
+:root{--bg:#eceeea;--card:#fff;--ink:#16222a;--mut:#5d6b73;--line:#d5dad6;--in:#fff4c4;--acc:#0f4c5c;--ok:#1b7a4b;--warn:#b4561b;--bad:#b3261e;--head:#0f4c5c;--headink:#fff;--okbg:#e3f3ea;--warnbg:#fbeadd;--badbg:#f9e0de;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171b;--card:#192329;--ink:#e6ecef;--mut:#93a2aa;--line:#2b3a42;--in:#3a3516;--acc:#7fc4d3;--ok:#6fd39c;--warn:#f0a56e;--bad:#ff8f86;--head:#0b2e38;--okbg:#14301f;--warnbg:#3a2615;--badbg:#3c1a18;color-scheme:dark}}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--head);z-index:10}
+.wrap{max-width:480px;margin:0 auto}
+#hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--head);color:var(--headink);padding:10px 16px 12px}
+#hd .row{display:grid;grid-template-columns:1.15fr 1fr .95fr;gap:8px;align-items:end}
+#hd .ctr{text-align:center;border-left:1px solid rgba(255,255,255,.25);border-right:1px solid rgba(255,255,255,.25);padding:0 4px}#hd .ctr .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}#hd .r{text-align:right}
+.hint{display:block;font-size:12px;min-height:17px;margin-top:2px;color:var(--c,var(--acc));font-variant-numeric:tabular-nums}
+.s-sl{--c:var(--acc)}
+input[type=range]{padding:0;border:0;background:none;height:36px;accent-color:var(--acc)}
+.sr{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;margin-bottom:4px}.sr small{display:block;font-size:12px;color:var(--mut)}.sr b{font-size:20px;font-variant-numeric:tabular-nums}
+.bw{position:relative;padding-top:16px}.bar{position:relative;height:26px;border-radius:6px;overflow:hidden;background:var(--line)}
+.z{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;font-style:normal;font-size:11px;color:#fff;border-right:1px solid var(--card)}.z em{font-style:normal}
+.z0{background:#0f4c5c}.z1{background:#2a6f7f}.z2{background:#4b8f9d}.z3{background:#6fa9b5;color:#06232b}.z4{background:#94c0c9;color:#06232b}.zx{background:#8a8f92}.gr{background:var(--ok)}.rd{background:var(--bad)}
+.mk{position:absolute;top:12px;bottom:-2px;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1.5px #111;border-radius:2px}
+.ex{position:absolute;top:0;transform:translateX(-50%);font-size:11px;color:var(--warn);white-space:nowrap}
+.tk{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin:3px 0 8px}
+#hd small{opacity:.75;font-size:12px;display:block}
+.big{font-size:30px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.big i{font-size:15px;font-style:normal;font-weight:500;margin-left:3px}
+.mid{font-size:24px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+#st{margin-top:8px;font-size:13px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.14)}
+main{padding:12px 12px 40px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px;font-weight:700}
+h3{font-size:14px;margin:12px 0 6px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f{display:block}.f span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:2px}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 10px;border:1px solid var(--line);border-radius:8px;background:var(--in);color:var(--ink);font-variant-numeric:tabular-nums}
+select{background:var(--card)}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}
+.seg button{flex:1;font:inherit;padding:10px 4px;border:0;background:var(--card);color:var(--ink);border-right:1px solid var(--line)}
+.seg button:last-child{border:0}
+.seg button.on{background:var(--c,var(--acc));color:var(--bg);font-weight:700}
+.sw{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sub{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--mut);font-size:12px}
+tr.best td{background:var(--okbg);font-weight:700}
+.sc{overflow-x:auto}
+.ck{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ck b{font-variant-numeric:tabular-nums;text-align:right}
+.p{color:var(--ok)}.x{color:var(--bad)}.w{color:var(--warn)}
+.ban{padding:10px 12px;border-radius:10px;margin:8px 0;font-weight:600;font-size:14px}
+.ban.ok{background:var(--okbg);color:var(--ok)}.ban.bad{background:var(--badbg);color:var(--bad)}.ban.warn{background:var(--warnbg);color:var(--warn)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600;padding:6px 0}
+details p{margin:6px 0;font-size:13.5px}
+.btn{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:8px}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+section{border-left:6px solid var(--c,var(--line))}
+section h2{color:var(--c,var(--ink))}
+.s-case{--c:#b7791f;--in:#ffeebf}.s-inc{--c:#1f6fb5;--in:#d9eafb}.s-gu{--c:#7a4fb0;--in:#ebe2f8}.s-exp{--c:#4c7a5a;--in:#e0efe3}.s-why{--c:var(--acc)}
+#why p{margin:5px 0;font-size:14px}#why b{font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s-case{--c:#e6b95c;--in:#3d3415}:root:not([data-theme="light"]) .s-inc{--c:#6fb2ee;--in:#16314a}:root:not([data-theme="light"]) .s-gu{--c:#b896e8;--in:#2f2347}:root:not([data-theme="light"]) .s-exp{--c:#7fcf95;--in:#1a3322}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header id="hd">
+  <div class="row"><div><small>最高可貸金額</small><div class="big" id="hAmt">—</div></div>
+  <div class="ctr"><small>最高可貸時收支比</small><div class="v" id="hRat">—</div><small id="hRs">最高可貸代回</small></div>
+  <div class="r"><small>可貸成數</small><div class="mid" id="hPct">—</div></div></div>
+  <div id="st">請輸入房價與收入</div>
+</header>
+<main>
+
+<div id="warn"></div>
+
+<section class="s-case">
+  <h2>案件（房況・商品）</h2>
+  <div class="seg" data-k="house"><button data-v="none" class="on">名下無房</button><button data-v="has">名下有房</button></div>
+  <div class="g">
+    <label class="f"><span>房屋購價（萬）</span><input id="price" type="number" inputmode="decimal" placeholder="例 1280"><small class="hint" id="h_price"></small></label>
+    <label class="f"><span>客戶期望成數</span><select id="want"></select></label>
+    <label class="f"><span>貸款種類</span><select id="type"></select></label>
+    <label class="f" id="rateBox" hidden><span>年利率（%）自行輸入</span><input id="rate_c" type="number" inputmode="decimal" step="0.001"></label>
+    <label class="f"><span>核貸成數規定（基準）</span><select id="base"></select></label>
+  </div>
+  <h3>築巢優利貸</h3>
+  <div class="seg" data-k="nest"><button data-v="否" class="on">否</button><button data-v="是">是</button></div>
+  <label class="f"><span>指定申貸金額（萬，選填；空白＝房價×期望成數）</span><input id="amt" type="number" inputmode="decimal"><small class="hint" id="h_amt"></small></label>
+</section>
+
+<section class="s-inc">
+  <h2>借款人收入（元／年）</h2>
+  <div class="g" id="bInc"></div>
+</section>
+
+<section class="s-gu">
+  <div class="sw"><h2 style="margin:0">加入保證人收入</h2>
+  <div class="seg" data-k="guar" style="margin:0;width:120px"><button data-v="0" class="on">無</button><button data-v="1">有</button></div></div>
+  <div class="g" id="gInc" hidden></div>
+</section>
+
+<section class="s-exp">
+  <h2>月支出（元／月）</h2>
+  <div class="g" id="exp"></div>
+  <p class="sub">生活費另加：未成年子女數 × 每人加計金額（參數可改）。</p>
+</section>
+
+<section class="s-sl">
+  <h2>拖曳貸款金額，看收支比怎麼變</h2>
+  <p class="sub" style="margin:0 0 8px">金額越大 → 月付金越高 → 收支比越低 → 可適用的成數越低。</p>
+  <div id="slr"></div>
+  <input type="range" id="slv" min="0" max="100" step="1" value="0" aria-label="貸款金額（萬）">
+  <div id="bars"></div>
+  <div class="g"><button class="btn" id="b1">最高可貸</button><button class="btn" id="b2">期望</button></div>
+  <p class="sub">上排色塊＝金額落在哪一級收支比，適用幾成上限；下排綠＝可貸、紅＝超限；白線＝目前位置。</p>
+</section>
+
+<section>
+  <h2>本次期金與判定</h2>
+  <div id="fwd"></div>
+</section>
+
+<section class="s-why"><h2>怎麼回推最高可貸</h2><div id="why"></div></section>
+
+<section>
+  <h2>驗算（最高可貸金額代回檢核）</h2>
+  <div id="ver"></div>
+</section>
+
+<section>
+  <h2>各成數級距明細</h2>
+  <div class="sc" id="tbl"></div>
+  <details><summary>「收入可貸上限」是什麼？要不要保留？</summary>
+    <p><b>意思：</b>在某一級距的收支比門檻下，客戶收入「撐得住」的最大貸款額。算法＝（月收入 ÷ 門檻 − 其他月支出）÷ 每萬月付金。</p>
+    <p><b>與房價上限的關係：</b>每個級距的可貸＝收入可貸上限、房價×該級距成數，兩者取小；全部級距取最大即最高可貸。</p>
+    <p><b>建議保留：</b>它能看出卡關原因（卡收入或卡房價）；加保證人後可直接看增加多少；房價未填時它是唯一依據。表中以「收入」「房價」標示哪一項卡住。</p>
+  </details>
+</section>
+
+<section>
+  <details open><summary>參數設定</summary>
+    <div class="g" id="par"></div>
+    <p class="sub">築巢年薪門檻以借款人薪資判斷。最後一級距（＜120%／＜140%）圖表未列下限，此處假設為下限收支比，可自行調整。</p>
+    <button class="btn" id="rst">清除全部輸入</button>
+  </details>
+  <p class="note">僅供初步試算，不代表核貸承諾；實際以行內系統為準。月付金為本息平均攤還，未含寬限期。</p>
+</section>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let SL=null,__L={Lm:0,Lreq:0};
+const S={house:'none',nest:'否',guar:'0'};
+const LT={公教貸款:[2.185,40],青安貸款:[2.275,40],首購貸款:[2.55,30],其他自訂:[2.5,30]};
+// [門檻, 非築巢減成, 築巢年薪≥50萬成數, 築巢年薪<50萬成數(null=同非築巢減成)]
+const T0=[[1.8,0,8.5,8.5],[1.6,.5,7.5,null],[1.4,1,7,null],[1.2,1.5,6.5,null],[0,2,6,null]];
+const T1=[[2,0,8,null],[1.8,.5,7.5,null],[1.6,1,7,null],[1.4,1.5,6.5,null],[0,2,6,null]];
+const fld=(id,l,v)=>`<label class="f"><span>${l}</span><input id="${id}" type="number" inputmode="decimal" placeholder="0" enterkeyhint="next" ${v!=null?`value="${v}"`:''}><small class="hint" id="h_${id}"></small></label>`;
+const inc=p=>[['sal','薪資'],['int','利息'],['div','股利'],['oth','其他'],['tax','所得稅扣除項']].map(([k,l])=>fld(p+k,l)).join('');
+$('bInc').innerHTML=inc('b');$('gInc').innerHTML=inc('g');
+$('exp').innerHTML=fld('e1','本行舊案期金')+fld('e2','他行貸款期金')+fld('e3','信用卡分期')+fld('e4','生活費（基本）',34000)+fld('kids','未成年子女數（人）')+fld('man','本次期金手動（選填）');
+$('par').innerHTML=Object.entries(LT).map(([k,[r,y]])=>fld('r_'+k,k+' 年利率%',r)+fld('y_'+k,k+' 年限(年)',y)).join('')+fld('p_kid','每名子女加計（元/月）',5000)+fld('p_nest','築巢年薪門檻（元）',500000)+fld('p_floor','末級距收支比下限（%）',100);
+const opts=[8.5,8,7.5,7,6.5,6,5.5,5];
+$('want').innerHTML=opts.map(v=>`<option value="${v}">${v} 成</option>`).join('');$('want').value=8;
+$('base').innerHTML=opts.map(v=>`<option value="${v}">${v} 成</option>`).join('');$('base').value=8;
+$('type').innerHTML=Object.keys(LT).map(k=>`<option>${k}</option>`).join('');
+
+const num=id=>parseFloat($(id).value)||0;
+const fmt=x=>Math.round(x).toLocaleString('zh-TW');
+const pc=x=>(x*100).toFixed(2)+'%';
+const ch=x=>+x.toFixed(2);
+
+function tiers(){
+  const T=S.house==='none'?T0:T1,fl=(num('p_floor')||100)/100,base=+$('base').value;
+  const nest=S.nest==='是',sal=num('bsal')>=num('p_nest');
+  return T.map((x,i)=>{
+    const t=i===4?fl:x[0];let c;
+    if(nest&&sal)c=x[2];else if(nest&&x[3]!=null)c=x[3];else c=Math.max(0,base-x[1]);
+    return{t,c,lab:i===4?`<${T[3][0]*100}%`:`≥${x[0]*100}%`};
+  });
+}
+function calc(){
+  const ty=$('type').value,fixed=ty==='公教貸款'||ty==='青安貸款',rc=num('rate_c');const rate=(!fixed&&rc>0?rc:num('r_'+ty))/100,yrs=num('y_'+ty);
+  const i=rate/12,n=yrs*12,pw=n>0?(i>0?10000*i/(1-Math.pow(1+i,-n)):10000/n):0;
+  const net=p=>Math.max(0,num(p+'sal')+num(p+'int')+num(p+'div')+num(p+'oth')-num(p+'tax'));
+  const income=(net('b')+(S.guar==='1'?net('g'):0))/12;
+  const other=num('e1')+num('e2')+num('e3')+num('e4')+num('kids')*num('p_kid');
+  const price=num('price'),TS=tiers();
+  const tierOf=r=>{const rr=Math.round(r*1e4)/1e4;for(const x of TS)if(rr>=Math.round(x.t*1e4)/1e4)return x;return null};
+  const ratioAt=L=>{const pay=L*pw;return pay+other>0?income/(other+pay):Infinity};
+  const feas=L=>{const x=tierOf(ratioAt(L));return !!x&&(price<=0||L<=price*x.c/10+1e-6)};
+  const rows=TS.map(x=>{const cap=income>0?Math.max(0,income/x.t-other)/pw:0;const pcap=price>0?price*x.c/10:Infinity;return{...x,cap,pcap,fin:Math.min(cap,pcap)}});
+  let bi=0;rows.forEach((r,k)=>{if(r.fin>rows[bi].fin+1e-9)bi=k});
+  const best=rows[bi],Lmax=Math.floor(best.fin+1e-6);
+  return{pw,income,other,price,TS,rows,bi,best,Lmax,tierOf,ratioAt,feas,rate,yrs};
+}
+const row=(a,b,c)=>`<div class="ck"><span>${a}</span><b class="${c||''}">${b}</b></div>`;
+
+function render(){
+  const _t=$('type').value;$('rateBox').hidden=_t==='公教貸款'||_t==='青安貸款';$('rate_c').placeholder='預設 '+num('r_'+_t);
+  const R=calc(),{pw,income,other,price,rows,bi,best,Lmax,tierOf,ratioAt,feas}=R;
+  const want=+$('want').value,amt=num('amt');
+  const Lreq=amt>0?amt:price*want/10,man=num('man');
+  // header
+  if(income<=0){$('hAmt').innerHTML='—';$('hPct').textContent='—';$('hRat').textContent='—';$('hRs').textContent='最高可貸代回';$('st').textContent='請輸入收入';}
+  else{
+    $('hAmt').innerHTML=fmt(Lmax)+'<i>萬</i>';
+    $('hPct').textContent=price>0?ch(Lmax/price*10)+' 成':'—';
+    {const rr=Lmax>0?ratioAt(Lmax):0;$('hRat').textContent=Lmax>0?pc(rr):'—';$('hRs').textContent=Lmax>0?'貸 '+fmt(Lmax)+' 萬｜門檻 '+best.lab:'收入不足';}
+  }
+  // forward
+  let h='';
+  if(Lreq>0&&income>0){
+    const pay=man>0?man:Lreq*pw,ratio=income/(other+pay),x=tierOf(ratio);
+    const okc=x&&(price<=0||Lreq<=price*x.c/10+1e-6);
+    const rq=price>0?Lreq/price*10:want;
+    h+=row('申貸金額',fmt(Lreq)+' 萬（'+ch(rq)+' 成）');
+    h+=row('本次期金',fmt(pay)+' 元/月'+(man>0?'（手動）':''));
+    h+=row('月收入（稅後）',fmt(income)+' 元');
+    h+=row('月支出合計',fmt(other+pay)+' 元（其他 '+fmt(other)+'）');
+    h+=row('收支比（收入÷支出）',pc(ratio),x?'':'x');
+    h+=row('適用成數上限',x?x.c+' 成':'未達級距',x?'':'x');
+    let cls,msg;
+    if(okc){cls='ok';msg='✔ 符合：期望 '+ch(rq)+' 成在上限內';}
+    else{
+      cls='bad';msg='△ 超限：最高可貸 '+fmt(Lmax)+' 萬'+(price>0?'（'+ch(Lmax/price*10)+' 成）':'');
+      const ok2=rows.filter(r=>r.c>=rq-1e-9);
+      if(ok2.length){const need=ok2[ok2.length-1].t*(other+pay),gap=need-income;
+        if(gap>0)h+=`<div class="ban warn">要貸 ${fmt(Lreq)} 萬，月收入需 ${fmt(need)} 元，尚差 ${fmt(gap)} 元/月（稅後年收入約差 ${fmt(gap*12)} 元），可由保證人補足。</div>`;}
+      else h+=`<div class="ban warn">期望成數超過目前規定上限（${Math.max(...rows.map(r=>r.c))} 成）。</div>`;
+    }
+    h=`<div class="ban ${cls}">${msg}</div>`+h;
+    $('st').textContent=(okc?'✔ ':'△ ')+'期望 '+ch(rq)+' 成（'+fmt(Lreq)+' 萬）收支比 '+pc(ratio)+(okc?' 可貸':' 超限，最高 '+fmt(Lmax)+' 萬');
+  }else{h='<p class="sub">輸入房價與收入後顯示。</p>';if(income>0)$('st').textContent='最高可貸已算出，輸入房價可比對期望成數';}
+  $('fwd').innerHTML=h;
+  let w;
+  if(income>0&&Lmax>0){
+    const mx=income/best.t,pm=mx-other,ci=pm/pw;
+    w=`<p><b>① 收入撐得到：</b>月收入 ${fmt(income)} ÷ 門檻 ${pc(best.t).replace('.00','')} ＝ 月支出上限 ${fmt(mx)}；扣掉其他支出 ${fmt(other)}，月付金最多 ${fmt(pm)} 元；÷ 每萬月付金 ${pw.toFixed(2)} ＝ <b>${ch(ci)} 萬</b>。</p>`+
+    (price>0?`<p><b>② 房價上限：</b>${fmt(price)} 萬 × ${best.c} 成 ＝ <b>${ch(best.pcap)} 萬</b>。</p>`:'<p><b>② 房價上限：</b>未填房價，不限。</p>')+
+    `<p><b>③ 取小並捨去至萬：</b><b>${fmt(Lmax)} 萬</b>（${price>0&&best.cap>best.pcap?'卡房價':'卡收入'}）。再代回月付金檢查收支比仍達門檻，多貸 1 萬就不達標，即為上限。</p>`+
+    `<p class="sub">系統會比對各成數級距，取可貸最多的一級（${best.c} 成）。</p>`;
+  }else w='<p>最高可貸 ＝（月收入 ÷ 收支比門檻 − 其他月支出）÷ 每萬月付金，再與「房價 × 成數」取小。收支比越高，可適用的成數越高；輸入收入後這裡會顯示實際算式。</p>';
+  $('why').innerHTML=w;
+  __L={Lm:Lmax,Lreq:Lreq>0?Math.floor(Lreq):0};
+  {
+  const sM=Math.ceil(Math.max(price,Lreq,Lmax*1.25,100)/10)*10,sl=$('slv');
+  sl.max=sM;
+  let sv=SL!=null?SL:(Lreq>0?Lreq:Lmax);sv=Math.min(Math.max(0,Math.round(sv)),sM);sl.value=sv;
+  const sr=ratioAt(sv),sx=income>0?tierOf(sr):null,sok=income>0&&feas(sv),sp=price>0?sv/price*10:0;
+  let sm;
+  if(income<=0)sm='請先輸入收入';
+  else if(sok)sm=`✔ 可貸：收支比 ${pc(sr)}（${sx.lab}），上限 ${sx.c} 成`+(price>0?`，實貸 ${ch(sp)} 成`:'');
+  else if(!sx)sm=`△ 超限：收支比 ${pc(sr)} 低於最低級距，收入撐不住`;
+  else sm=`△ 超限：收支比 ${pc(sr)} 只適用 ${sx.c} 成`+(price>0?`，實貸 ${ch(sp)} 成超過`:'');
+  $('slr').innerHTML=`<div class="sr"><div><small>貸款金額</small><b>${fmt(sv)} 萬</b></div><div><small>實貸成數</small><b>${price>0?ch(sp)+' 成':'—'}</b></div><div><small>收支比</small><b>${income>0?pc(sr):'—'}</b></div></div><div class="ban ${income<=0?'warn':sok?'ok':'bad'}">${sm}</div>`;
+  let z='',pv=0;
+  rows.forEach((r,k)=>{const a=Math.min(pv,sM),b=Math.min(r.cap,sM);if(b>a)z+=`<i class="z z${k}" style="left:${a/sM*100}%;width:${(b-a)/sM*100}%"><em>${r.c}成</em></i>`;pv=Math.max(pv,r.cap)});
+  if(pv<sM)z+=`<i class="z zx" style="left:${pv/sM*100}%;width:${(sM-pv)/sM*100}%"><em>未達</em></i>`;
+  const gw=Math.min(Lmax,sM)/sM*100;
+  $('bars').innerHTML=`<div class="bw"><div class="bar">${z}</div><div class="bar" style="margin-top:4px"><i class="z gr" style="left:0;width:${gw}%"></i><i class="z rd" style="left:${gw}%;width:${100-gw}%"></i></div><i class="mk" style="left:${sv/sM*100}%"></i>${Lreq>0?`<span class="ex" style="left:${Lreq/sM*100}%">▼期望</span>`:''}</div><div class="tk"><span>0</span><span>${fmt(sM)} 萬</span></div>`;
+  $('b1').textContent='最高可貸 '+fmt(Lmax)+' 萬';$('b2').textContent=Lreq>0?'期望 '+fmt(Lreq)+' 萬':'期望（未填房價）';
+  }
+  const W=[],gsum=num('gsal')+num('gint')+num('gdiv')+num('goth'),rc2=num('rate_c');
+  if(price>0&&price<100)W.push('房價只有 '+price+' 萬，是否漏填？單位是「萬」');
+  if(price>20000)W.push('房價超過 2 億，請確認單位是「萬」');
+  if(amt>0&&price>0&&amt>price)W.push('指定申貸金額高於房價');
+  [['b','借款人'],['g','保證人']].forEach(([p,nm])=>{const a=num(p+'sal');if(a>0&&a<120000)W.push(nm+'薪資 '+fmt(a)+' 元/年 偏低，是否填成月薪？單位是「年」');if(num(p+'tax')>a+num(p+'int')+num(p+'div')+num(p+'oth'))W.push(nm+'所得稅扣除項大於年收入')});
+  if(S.guar==='1'&&gsum<=0)W.push('已選有保證人，但保證人收入尚未填');
+  if(S.guar!=='1'&&gsum>0)W.push('保證人收入已填，但未切換「有」，目前不計入');
+  if(!$('rateBox').hidden&&rc2>0&&(rc2<0.5||rc2>8))W.push('年利率 '+rc2+'% 看起來不合理（單位 %，例 2.5）');
+  if(income>0&&price<=0)W.push('尚未填房價，目前只算收入可貸');
+  $('warn').innerHTML=W.map(x=>`<div class="ban warn">⚠ ${x}</div>`).join('');
+  if(W.length)$('st').textContent+=' ｜⚠ '+W.length+' 項待確認';
+  document.querySelectorAll('input[type=number]').forEach(e=>{const hh=$('h_'+e.id);if(!hh)return;const v=parseFloat(e.value);hh.textContent=v>0?fmt(v)+(/^[bg](sal|int|div|oth)$/.test(e.id)?' 元／年，月均 '+fmt(v/12):(e.id==='price'||e.id==='amt')?' 萬':''):'';});
+  // verify
+  let v='';
+  if(income>0&&Lmax>0){
+    const maxExp=income/best.t,payMax=maxExp-other,capInc=payMax/pw;
+    v+=row('採用級距',best.c+' 成｜收支比 '+best.lab);
+    v+=row('① 月支出上限＝月收入÷門檻',fmt(maxExp)+' 元');
+    v+=row('② 月付金上限＝①−其他支出',fmt(payMax)+' 元');
+    v+=row('③ 收入可貸＝②÷每萬月付金',ch(capInc)+' 萬');
+    v+=row('④ 房價×成數',price>0?ch(best.pcap)+' 萬':'未填房價');
+    v+=row('⑤ 取小並捨去至萬',fmt(Lmax)+' 萬');
+    const pay=Lmax*pw,ratio=ratioAt(Lmax),x=tierOf(ratio);
+    const c1=Math.round(ratio*1e4)>=Math.round(best.t*1e4);
+    v+=row('⑥ 代回月付金',fmt(pay)+' 元');
+    v+=row('⑦ 代回收支比 ≥ 門檻 '+pc(best.t),pc(ratio)+(c1?' ✔':' ✘'),c1?'p':'x');
+    const c2=price<=0||(x&&Lmax<=price*x.c/10+1e-6);
+    v+=row('⑧ 反查：該收支比對應成數 ≥ 實貸成數',(x?x.c:'—')+' 成 vs '+(price>0?ch(Lmax/price*10):'—')+' 成'+(c2?' ✔':' ✘'),c2?'p':'x');
+    const L2=Lmax+1,r2=ratioAt(L2),x2=tierOf(r2),c3=!feas(L2);
+    v+=row('⑨ 邊界：多貸 1 萬應不可貸',fmt(L2)+' 萬 → '+pc(r2)+'，'+(c3?'不可貸 ✔':'仍可貸 ✘'),c3?'p':'x');
+    const all=c1&&c2&&c3&&feas(Lmax);
+    v=`<div class="ban ${all?'ok':'bad'}">${all?'✔ 驗算通過：'+fmt(Lmax)+' 萬可貸，再加 1 萬即超限':'✘ 驗算異常，請檢查輸入'}</div>`+v;
+  }else v='<p class="sub">收入不足或尚未輸入，無可貸額度。</p>';
+  $('ver').innerHTML=v;
+  // table
+  let t='<table><tr><th>成數｜門檻</th><th>收入上限</th><th>房價上限</th><th>可貸（萬）</th></tr>';
+  rows.forEach((r,k)=>{
+    const lim=r.cap<=r.pcap?'收入':'房價';
+    t+=`<tr class="${k===bi&&income>0?'best':''}"><td>${r.c} 成｜${r.lab}</td><td>${fmt(r.cap)}</td><td>${r.pcap===Infinity?'—':fmt(r.pcap)}</td><td>${fmt(Math.floor(r.fin+1e-6))}${price>0?`<br><small class="w">卡${lim}</small>`:''}</td></tr>`;
+  });
+  $('tbl').innerHTML=t+'</table><p class="sub">綠底＝最高可貸之級距。收支比＝月收入÷（其他月支出＋本次月付金）。表依「'+(S.house==='none'?'無自用住宅者購置自用住宅':'非屬無自用住宅者購置自用住宅')+'」標準。</p>';
+  save();
+}
+function save(){try{const d={S};document.querySelectorAll('input,select').forEach(e=>d[e.id]=e.value);localStorage.setItem('dbq',JSON.stringify(d))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('dbq')||'null');if(!d)return;Object.assign(S,d.S||{});document.querySelectorAll('input,select').forEach(e=>{if(d[e.id]!=null)e.value=d[e.id]})}catch(e){}}
+function sync(){document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',S[g.dataset.k]===b.dataset.v)));$('gInc').hidden=S.guar!=='1'}
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[g.dataset.k]=b.dataset.v;SL=null;sync();render()}));
+document.addEventListener('input',e=>{SL=e.target.id==='slv'?+e.target.value:null;render()});
+$('b1').onclick=()=>{SL=__L.Lm;render()};$('b2').onclick=()=>{SL=__L.Lreq||__L.Lm;render()};
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input[type=number]'))setTimeout(()=>e.target.select(),0)});
+$('rst').onclick=()=>{try{localStorage.removeItem('dbq')}catch(e){}location.reload()};
+load();sync();render();
+</script>
+</body>
+</html>
