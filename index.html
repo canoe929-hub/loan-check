@@ -88,6 +88,7 @@ section h2{color:var(--c,var(--ink))}
     <label class="f"><span>客戶期望成數</span><select id="want"></select></label>
     <label class="f"><span>貸款種類</span><select id="type"></select></label>
     <label class="f" id="rateBox" hidden><span>年利率（%）自行輸入</span><input id="rate_c" type="number" inputmode="decimal" step="0.001"></label>
+    <label class="f"><span>貸款年限（年）</span><select id="yr_c"></select></label>
     <label class="f"><span>核貸成數規定（基準）</span><select id="base"></select></label>
   </div>
   <h3>築巢優利貸</h3>
@@ -171,6 +172,7 @@ const opts=[8.5,8,7.5,7,6.5,6,5.5,5];
 $('want').innerHTML=opts.map(v=>`<option value="${v}">${v} 成</option>`).join('');$('want').value=8;
 $('base').innerHTML=opts.map(v=>`<option value="${v}">${v} 成</option>`).join('');$('base').value=8;
 $('type').innerHTML=Object.keys(LT).map(k=>`<option>${k}</option>`).join('');
+$('yr_c').innerHTML='<option value="">預設</option>'+Array.from({length:40},(_,k)=>k+1).map(v=>`<option value="${v}">${v} 年</option>`).join('');
 
 const num=id=>parseFloat($(id).value)||0;
 const fmt=x=>Math.round(x).toLocaleString('zh-TW');
@@ -187,7 +189,7 @@ function tiers(){
   });
 }
 function calc(){
-  const ty=$('type').value,fixed=ty==='公教貸款'||ty==='青安貸款',rc=num('rate_c');const rate=(!fixed&&rc>0?rc:num('r_'+ty))/100,yrs=num('y_'+ty);
+  const ty=$('type').value,fixed=ty==='公教貸款'||ty==='青安貸款',rc=num('rate_c');const rate=(!fixed&&rc>0?rc:num('r_'+ty))/100,yrs=num('yr_c')>0?num('yr_c'):num('y_'+ty);
   const i=rate/12,n=yrs*12,pw=n>0?(i>0?10000*i/(1-Math.pow(1+i,-n)):10000/n):0;
   const net=p=>Math.max(0,num(p+'sal')+num(p+'int')+num(p+'div')+num(p+'oth')-num(p+'tax'));
   const income=(net('b')+(S.guar==='1'?net('g'):0))/12;
@@ -204,7 +206,7 @@ function calc(){
 const row=(a,b,c)=>`<div class="ck"><span>${a}</span><b class="${c||''}">${b}</b></div>`;
 
 function render(){
-  const _t=$('type').value;$('rateBox').hidden=_t==='公教貸款'||_t==='青安貸款';$('rate_c').placeholder='預設 '+num('r_'+_t);
+  const _t=$('type').value;$('rateBox').hidden=_t==='公教貸款'||_t==='青安貸款';$('rate_c').placeholder='預設 '+num('r_'+_t);$('yr_c').options[0].textContent='預設（'+num('y_'+_t)+' 年）';
   const R=calc(),{pw,income,other,price,rows,bi,best,Lmax,tierOf,ratioAt,feas}=R;
   const want=+$('want').value,amt=num('amt');
   const Lreq=amt>0?amt:price*want/10,man=num('man');
